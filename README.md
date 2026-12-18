@@ -1,58 +1,58 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AllerGuard AI
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based food allergen checking application built with **Laravel** and **MySQL** to help users check ingredient lists and label records against food allergies.
 
-## About Laravel
+## Setup Instructions (How to Run Locally)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Follow these steps to download and run the project on your PC using **Laragon** (or XAMPP):
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Start Local Server
+Open **Laragon** and click **Start All** (make sure both **Apache** and **MySQL** are running).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Clone the Repository
+Go to your Laragon web folder (`C:\laragon\www`), right-click inside the folder, select **Open Git Bash here**, and run: 
 
-## Learning Laravel
+    git clone https://github.com/AnisAfiqah14/allerguard_ai.git
+    cd allerguard_ai
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. Install Dependencies
+Since the `vendor` folder is not uploaded to GitHub, install it by running:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+    composer install
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+*(Wait until the installation finishes.)*
 
-## Agentic Development
+### 4. Set Up the Environment File (`.env`)
+Copy the example environment file and generate the application key:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+    copy .env.example .env
+    php artisan key:generate
 
-```bash
-composer require laravel/boost --dev
 
-php artisan boost:install
-```
+### 5. Set Up and Connect the MySQL Database
+1. Open **HeidiSQL** or **phpMyAdmin** and create a new empty database named `allerguard_db`.
+2. Open the newly created `.env` file in VS Code and ensure the database settings look like this:
+   
+   DB_CONNECTION=mysql<br>
+   DB_HOST=127.0.0.1<br>
+   DB_PORT=3306<br>
+   DB_DATABASE=allerguard_db<br>
+   DB_USERNAME=root<br>
+   DB_PASSWORD=
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+   *(Save the file with `Ctrl + S`.)*
+3. **Import the Database:** Import the provided `allerguard_db.sql` file (located in this GitHub repository) into your `allerguard_db` database via **phpMyAdmin** or **HeidiSQL**. This will automatically create all required tables and sample reference data.  
+   *(Alternative: You can also run `php artisan migrate` in the terminal to create the database tables automatically.)*
 
-## Contributing
+### 6. Enable Image Display (Storage Link)
+Run the following command in the terminal (inside the project folder) so that uploaded label images can be displayed properly in the browser:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+    php artisan storage:link
 
-## Code of Conduct
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 7. Run the Website
+Start the Laravel development server:
 
-## Security Vulnerabilities
+    php artisan serve
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Then open **http://127.0.0.1:8000** (or **http://allerguard.test** if using Laragon auto virtual host) in Google Chrome.
